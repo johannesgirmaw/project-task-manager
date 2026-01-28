@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply text-base antialiased;
+    color: #343A40;
+    background-color: #F5F7FA;
+  }
+}
