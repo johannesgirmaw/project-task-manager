@@ -1,7 +1,10 @@
 /**
  * Singleton HTTP client (axios) with baseURL and auth interceptor.
+ * Uses auth storage and dispatches session-expired so auth layer can clear state.
  */
 import axios, { AxiosInstance } from "axios";
+import { authStorage } from "@/lib/auth/storage";
+import { AUTH_SESSION_EXPIRED_EVENT } from "@/lib/auth/constants";
 
 const baseURL =
   typeof window !== "undefined"
@@ -16,8 +19,7 @@ function createClient(): AxiosInstance {
   });
 
   client.interceptors.request.use((config) => {
-    const token =
-      typeof window !== "undefined" ? localStorage.getItem("token") : null;
+    const token = authStorage.getToken();
     if (token) {
       config.headers.Authorization = `Token ${token}`;
     }
@@ -28,12 +30,20 @@ function createClient(): AxiosInstance {
     (response) => response,
     (error) => {
       const status = error?.response?.status;
-      if (typeof window !== "undefined" && (status === 401 || status === 403)) {
-        localStorage.removeItem("token");
+      const url = error?.config?.url ?? "";
+      const isAuthRoute =
+        url.includes("/login") || url.includes("/register");
+      if (
+        typeof window !== "undefined" &&
+        (status === 401 || status === 403) &&
+        !isAuthRoute
+      ) {
+        authStorage.clearToken();
+        window.dispatchEvent(new CustomEvent(AUTH_SESSION_EXPIRED_EVENT));
         window.location.replace("/login");
       }
       return Promise.reject(error);
-    },
+    }
   );
 
   return client;

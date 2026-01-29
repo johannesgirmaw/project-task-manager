@@ -3,10 +3,11 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import * as authClient from "@/lib/api/clients/auth";
+import { useAuth } from "@/lib/auth";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { login } = useAuth();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -17,8 +18,7 @@ export default function LoginPage() {
     setError("");
     setLoading(true);
     try {
-      const { token } = await authClient.login(username, password);
-      if (typeof window !== "undefined") localStorage.setItem("token", token);
+      await login(username, password);
       router.replace("/tasks");
       router.refresh();
     } catch (err: unknown) {

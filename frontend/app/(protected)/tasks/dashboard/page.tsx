@@ -16,6 +16,7 @@ import {
   Cell,
   Legend,
 } from "recharts";
+import { useAuth } from "@/lib/auth";
 import { useTasks } from "@/lib/hooks/api/use-tasks";
 import type { TaskStatus } from "@/lib/api/clients/tasks";
 import type { Task } from "@/lib/api/clients/tasks";
@@ -150,6 +151,7 @@ function tasksByMonth(tasks: Task[]) {
 
 export default function DashboardPage() {
   const router = useRouter();
+  const { logout } = useAuth();
   const { data: tasks, isLoading, error, isFetched } = useTasks();
 
   useEffect(() => {
@@ -158,10 +160,9 @@ export default function DashboardPage() {
       error &&
       (error as { response?: { status?: number } })?.response?.status === 401
     ) {
-      if (typeof window !== "undefined") localStorage.removeItem("token");
-      router.replace("/login");
+      logout().then(() => router.replace("/login"));
     }
-  }, [isFetched, error, router]);
+  }, [isFetched, error, logout, router]);
 
   const counts = useMemo(() => {
     const list = toTaskArray(tasks as TaskListResponse | undefined);

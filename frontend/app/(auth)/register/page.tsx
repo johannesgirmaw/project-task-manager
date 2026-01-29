@@ -3,10 +3,12 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import * as authClient from "@/lib/api/clients/auth";
+import { useAuth } from "@/lib/auth";
+import * as authApi from "@/lib/api/clients/auth";
 
 export default function RegisterPage() {
   const router = useRouter();
+  const { setSession } = useAuth();
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -18,12 +20,12 @@ export default function RegisterPage() {
     setError("");
     setLoading(true);
     try {
-      const { token } = await authClient.register({
+      const { token, user } = await authApi.register({
         username,
         email: email || undefined,
         password,
       });
-      if (typeof window !== "undefined") localStorage.setItem("token", token);
+      setSession(token, user);
       router.replace("/tasks");
       router.refresh();
     } catch (err: unknown) {

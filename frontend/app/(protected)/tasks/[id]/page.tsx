@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
+import { useAuth } from "@/lib/auth";
 import {
   useTask,
   useUpdateTask,
@@ -19,6 +20,7 @@ const STATUS_OPTIONS: { value: TaskStatus; label: string }[] = [
 export default function TaskDetailPage() {
   const params = useParams();
   const router = useRouter();
+  const { logout } = useAuth();
   const id = params.id as string;
   const { data: task, isLoading, error, isFetched } = useTask(id);
   const updateTask = useUpdateTask();
@@ -41,10 +43,9 @@ export default function TaskDetailPage() {
   useEffect(() => {
     if (!isFetched) return;
     if (error && (error as { response?: { status?: number } })?.response?.status === 401) {
-      if (typeof window !== "undefined") localStorage.removeItem("token");
-      router.replace("/login");
+      logout().then(() => router.replace("/login"));
     }
-  }, [isFetched, error, router]);
+  }, [isFetched, error, logout, router]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();

@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
+import { useAuth } from "@/lib/auth";
 import { useTasks, useDeleteTask, useUpdateTask } from "@/lib/hooks/api/use-tasks";
 import { queryKeys } from "@/lib/core/query-keys";
 import type { Task, TaskStatus } from "@/lib/api/clients/tasks";
@@ -42,6 +43,7 @@ function formatDate(s: string | null) {
 
 export default function TasksPage() {
   const router = useRouter();
+  const { logout } = useAuth();
   const queryClient = useQueryClient();
   const [viewMode, setViewMode] = useState<"list" | "grid" | "board">("list");
   const [search, setSearch] = useState("");
@@ -72,10 +74,9 @@ export default function TasksPage() {
   useEffect(() => {
     if (!isFetched) return;
     if (error && (error as { response?: { status?: number } })?.response?.status === 401) {
-      if (typeof window !== "undefined") localStorage.removeItem("token");
-      router.replace("/login");
+      logout().then(() => router.replace("/login"));
     }
-  }, [isFetched, error, router]);
+  }, [isFetched, error, logout, router]);
 
   function handleCloseModal() {
     setModalOpen(false);

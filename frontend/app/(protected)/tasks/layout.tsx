@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import * as authClient from "@/lib/api/clients/auth";
+import { useAuth } from "@/lib/auth";
 
 const navItems = [
   {
@@ -87,13 +87,10 @@ export default function TasksLayout({
   const router = useRouter();
   const pathname = usePathname();
 
+  const { logout } = useAuth();
+
   async function handleLogout() {
-    try {
-      await authClient.logout();
-    } catch {
-      /* ignore */
-    }
-    if (typeof window !== "undefined") localStorage.removeItem("token");
+    await logout();
     router.replace("/login");
     router.refresh();
   }
