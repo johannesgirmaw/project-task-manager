@@ -24,8 +24,8 @@ export default function LoginPage() {
     } catch (err: unknown) {
       const msg =
         err && typeof err === "object" && "response" in err
-          ? (err as { response?: { data?: { detail?: string } } }).response?.data
-              ?.detail ?? "Login failed"
+          ? ((err as { response?: { data?: { detail?: string } } }).response
+              ?.data?.detail ?? "Login failed")
           : "Login failed";
       setError(String(msg));
     } finally {
@@ -41,7 +41,9 @@ export default function LoginPage() {
           <h1 className="text-2xl sm:text-3xl font-bold text-brand-purple mb-1">
             Welcome back.
           </h1>
-          <p className="text-text-secondary text-sm mb-8">Log in with your data.</p>
+          <p className="text-text-secondary text-sm mb-8">
+            Log in with your data.
+          </p>
           <form onSubmit={handleSubmit} className="space-y-5">
             {error && (
               <div className="rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-600">
@@ -49,7 +51,10 @@ export default function LoginPage() {
               </div>
             )}
             <div>
-              <label htmlFor="username" className="block text-sm font-medium text-text-primary mb-1.5">
+              <label
+                htmlFor="username"
+                className="block text-sm font-medium text-text-primary mb-1.5"
+              >
                 Username
               </label>
               <input
@@ -64,7 +69,10 @@ export default function LoginPage() {
               />
             </div>
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-text-primary mb-1.5">
+              <label
+                htmlFor="password"
+                className="block text-sm font-medium text-text-primary mb-1.5"
+              >
                 Password
               </label>
               <input
@@ -89,7 +97,10 @@ export default function LoginPage() {
           </form>
           <p className="mt-6 text-center text-sm text-text-secondary">
             No account?{" "}
-            <Link href="/register" className="font-medium text-brand-purple hover:underline">
+            <Link
+              href="/register"
+              className="font-medium text-brand-purple hover:underline"
+            >
               Register
             </Link>
           </p>
@@ -98,8 +109,8 @@ export default function LoginPage() {
       {/* Right: dark panel with curved corner */}
       <div className="hidden lg:flex lg:w-[38%] bg-panel-dark relative items-center justify-center px-8 rounded-l-[3rem]">
         <p className="text-white text-xl sm:text-2xl font-bold text-center max-w-xs leading-snug">
-          Here you start your business{" "}
-          <span className="text-brand-teal">as renter and lessor.</span>
+          This is a task manager for{" "}
+          <span className="text-brand-teal">as sales and marketing team.</span>
         </p>
       </div>
     </main>

@@ -17,14 +17,24 @@ function createClient(): AxiosInstance {
 
   client.interceptors.request.use((config) => {
     const token =
-      typeof window !== "undefined"
-        ? localStorage.getItem("token")
-        : null;
+      typeof window !== "undefined" ? localStorage.getItem("token") : null;
     if (token) {
       config.headers.Authorization = `Token ${token}`;
     }
     return config;
   });
+
+  client.interceptors.response.use(
+    (response) => response,
+    (error) => {
+      const status = error?.response?.status;
+      if (typeof window !== "undefined" && (status === 401 || status === 403)) {
+        localStorage.removeItem("token");
+        window.location.replace("/login");
+      }
+      return Promise.reject(error);
+    },
+  );
 
   return client;
 }

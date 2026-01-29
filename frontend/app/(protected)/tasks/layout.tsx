@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import * as authClient from "@/lib/api/clients/auth";
@@ -88,12 +87,6 @@ export default function TasksLayout({
   const router = useRouter();
   const pathname = usePathname();
 
-  useEffect(() => {
-    if (typeof window !== "undefined" && !localStorage.getItem("token")) {
-      router.replace("/login");
-    }
-  }, [router]);
-
   async function handleLogout() {
     try {
       await authClient.logout();
@@ -109,7 +102,6 @@ export default function TasksLayout({
     <div className="drawer lg:drawer-open min-h-screen bg-page-bg">
       <input id="admin-drawer" type="checkbox" className="drawer-toggle" />
       <div className="drawer-content flex flex-col min-h-screen">
-        {/* Top header — Jira-style: flat, light gray, global nav */}
         <header className="sticky top-0 z-20 flex h-14 items-center gap-4 border-b border-border-light bg-content-card px-4 sm:px-6 lg:px-8 shadow-sm">
           <div className="flex min-w-0 flex-1 items-center gap-4">
             <label
@@ -180,7 +172,6 @@ export default function TasksLayout({
           {children}
         </main>
       </div>
-      {/* Sidebar — Jira-style: crisp icons, Spaces section, active = solid purple */}
       <div className="drawer-side z-30">
         <label
           htmlFor="admin-drawer"

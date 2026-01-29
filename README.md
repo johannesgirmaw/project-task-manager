@@ -1,6 +1,6 @@
 # Full-Stack Developer Technical Challenge
 
-**Author:** [Your Name]
+**Author:** Yohannes Girmaw
 
 A task-management app built with Django (backend) and Next.js (frontend), with PostgreSQL and Docker.
 
@@ -39,7 +39,6 @@ A task-management app built with Django (backend) and Next.js (frontend), with P
    ```
 
 3. **Access in the browser**
-
    - **App (Next.js):** [http://localhost](http://localhost)
    - **Django API:** [http://localhost/api/v1/](http://localhost/api/v1/)
    - **Swagger/OpenAPI docs:** [http://localhost/api/docs/](http://localhost/api/docs/)
@@ -47,8 +46,7 @@ A task-management app built with Django (backend) and Next.js (frontend), with P
 
 ### Traffic flow
 
-- **Browser → Nginx (port 80)**  
-  Nginx is the single entry point.
+- **Browser → Nginx (port 80)**Nginx is the single entry point.
 - **`/api/` and `/admin/`** → Nginx proxies to the **Django** container (`web:8000`).
 - **All other paths** (e.g. `/`, `/tasks`, `/login`) → Nginx proxies to the **Next.js** container (`frontend:3000`).
 
@@ -141,5 +139,3 @@ Tests include: listing returns only the current user’s tasks, retrieving anoth
 - **Tasks:** Every task has an `owner` FK to the user. `TaskViewSet.get_queryset()` uses `Task.objects.filter(owner=request.user)` so users only see and change their own tasks.
 - **API design:** Read vs write serializers; ViewSet uses read serializer for list/retrieve and for responses of create/update/partial_update.
 - **Frontend:** One API client, per-resource clients, and React Query for cache and invalidation. Login/register set token and redirect to `/tasks`; unauthenticated access to `/tasks` redirects to `/login`.
-
-Replace `[Your Name]` in this README with your own name when submitting.
